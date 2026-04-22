@@ -1,0 +1,46 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "device": "mps",
+  "base_params_B": 1.544,
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "trainable_params": 2179072,
+    "pct_of_base": 0.1412
+  },
+  "sft": {
+    "n_train": 478,
+    "n_steps": 100,
+    "lr": 0.0002,
+    "grad_accum": 2,
+    "max_len": 1280,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "skipped_too_short": 0,
+    "loss_first50": 0.03086,
+    "loss_last50": 0.03022,
+    "training_minutes": 11.01
+  },
+  "bfcl_v4": {
+    "baseline_from_cache": true,
+    "gen_max_new_tokens": 64,
+    "simple_python": {
+      "n": 150,
+      "baseline_acc": 0.853,
+      "finetuned_acc": 0.8,
+      "delta_acc": -0.053
+    },
+    "multiple": {
+      "n": 150,
+      "baseline_acc": 0.813,
+      "finetuned_acc": 0.7667,
+      "delta_acc": -0.0463
+    }
+  },
+  "total_minutes": 33.57,
+  "portfolio_note": "Cross-distribution function-calling SFT: Qwen2.5-1.5B-Instruct + LoRA r=16 trained on NousResearch/hermes-function-calling-v1 and evaluated on BFCL v4 Simple-Python and Multiple. LoRA, response-token-masked SFT, <tool_call> extraction, and the BFCL AST matcher all implemented from scratch (no peft / trl)."
+}
